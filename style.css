@@ -1,0 +1,266 @@
+:root {
+    --bg: #020306;
+    --accent: #58a6ff;
+    --accent-rgb: 88, 166, 255;
+    --purple: #bc8cff;
+    --green: #3fb950;
+    --text: #f0f6fc;
+    --muted: #9ba6b2;
+    --border: rgba(255, 255, 255, 0.13);
+    --border-top: rgba(255, 255, 255, 0.28);
+    --glass: linear-gradient(145deg, rgba(20, 28, 44, 0.28), rgba(8, 11, 18, 0.42));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(var(--accent-rgb), 0.12), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(188, 140, 255, 0.1), transparent 45%);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+#bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.page-shell {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 16px;
+}
+
+.topbar {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-family: 'Fira Code', monospace;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+}
+.brand span {
+    color: var(--accent);
+}
+
+.lang-btn {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(var(--accent-rgb), 0.42);
+    background: rgba(var(--accent-rgb), 0.14);
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.lang-btn:hover {
+    background: var(--accent);
+    color: #020306;
+}
+
+.card {
+    width: 100%;
+    max-width: 620px;
+    padding: 40px 32px;
+    border-radius: 26px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-top: 1px solid var(--border-top);
+    box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px) saturate(145%);
+    -webkit-backdrop-filter: blur(8px) saturate(145%);
+    text-align: center;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.14);
+    border: 1px solid rgba(var(--accent-rgb), 0.35);
+    margin-bottom: 18px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.title {
+    font-size: clamp(2.1rem, 7vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.typing-line {
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    min-height: 1.6em;
+    margin-bottom: 18px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    background: var(--accent);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.desc {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    max-width: 490px;
+    margin: 0 auto 28px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #020306;
+    border: 1px solid var(--accent);
+    box-shadow: 0 4px 18px rgba(var(--accent-rgb), 0.35);
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.5);
+}
+
+.btn-secondary {
+    background: rgba(var(--accent-rgb), 0.12);
+    color: var(--text);
+    border: 1px solid rgba(var(--accent-rgb), 0.42);
+}
+.btn-secondary:hover {
+    background: rgba(var(--accent-rgb), 0.24);
+    transform: translateY(-2px);
+}
+
+.terminal-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: rgba(5, 8, 14, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.prompt {
+    color: var(--green);
+    white-space: nowrap;
+}
+
+.cmd-text {
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.footer {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    .actions {
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+    }
+    .terminal-mini {
+        font-size: 0.76rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pulse-dot, .cursor {
+        animation: none;
+    }
+}
